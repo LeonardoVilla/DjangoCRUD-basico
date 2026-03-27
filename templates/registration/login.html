@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar | Cadastro de Alunos{% endblock %}
+
+{% block content %}
+<h1>Entrar</h1>
+<p class="help-text">Use um usuário cadastrado e associado a um grupo: viewer, staff ou admin.</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="id_username">Usuário</label>
+    {{ form.username }}
+
+    <label for="id_password">Senha</label>
+    {{ form.password }}
+
+    <div class="actions" style="margin-top: 1rem;">
+        <button class="btn btn-primary" type="submit">Entrar</button>
+    </div>
+</form>
+{% endblock %}

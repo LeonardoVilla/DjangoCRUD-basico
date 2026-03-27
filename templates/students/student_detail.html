@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do aluno{% endblock %}
+
+{% block content %}
+<h1>{{ student.name }}</h1>
+
+<p><strong>Matrícula:</strong> {{ student.enrollment }}</p>
+<p><strong>E-mail:</strong> {{ student.email }}</p>
+<p><strong>Data de nascimento:</strong> {{ student.birth_date|date:'d/m/Y' }}</p>
+<p><strong>Ativo:</strong> {{ student.active|yesno:'Sim,Não' }}</p>
+
+<div class="actions">
+    <a class="btn btn-secondary" href="{% url 'students:list' %}">Voltar</a>
+    {% if perms.students.change_student %}
+        <a class="btn btn-secondary" href="{% url 'students:update' student.pk %}">Editar</a>
+    {% endif %}
+    {% if perms.students.delete_student %}
+        <a class="btn btn-danger" href="{% url 'students:delete' student.pk %}">Excluir</a>
+    {% endif %}
+</div>
+{% endblock %}
