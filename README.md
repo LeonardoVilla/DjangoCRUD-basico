@@ -61,3 +61,36 @@ Os grupos são criados automaticamente pelo comando `bootstrap_roles`.
 - Camada de serviço em `students/services/student_service.py`.
 - Autorização por permissões e grupos nativos do Django.
 - Separação de responsabilidades entre `forms`, `views`, `services` e `templates`.
+
+## Deploy na Render
+
+Este projeto já está preparado para deploy na Render com:
+
+- `render.yaml` (Blueprint da infraestrutura)
+- `build.sh` (instala dependências, aplica migrações, coleta estáticos e cria grupos)
+- `gunicorn` + `whitenoise`
+- suporte a PostgreSQL via `DATABASE_URL`
+
+### Passo a passo
+
+1. Faça push das alterações para o GitHub.
+2. Na Render, clique em **New +** > **Blueprint**.
+3. Selecione este repositório.
+4. A Render criará automaticamente:
+	- um Web Service Django
+	- um banco PostgreSQL
+5. Após o deploy, atualize os valores:
+	- `ALLOWED_HOSTS` com o domínio gerado pela Render
+	- `CSRF_TRUSTED_ORIGINS` com `https://SEU-DOMINIO.onrender.com`
+
+### Variáveis de ambiente usadas
+
+- `SECRET_KEY`
+- `DEBUG`
+- `ALLOWED_HOSTS`
+- `CSRF_TRUSTED_ORIGINS`
+- `DATABASE_URL`
+
+### Observação
+
+Em produção, evite SQLite. Use PostgreSQL (já previsto no `render.yaml`).
