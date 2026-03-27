@@ -1,8 +1,9 @@
 # CRUD de Alunos com Django
 
 Projeto Django (ORM + camada de serviços) para cadastro de alunos com autenticação e autorização em 3 níveis usando SQLite.
-
+https://django-crud-basico.onrender.com
 ## Requisitos
+
 
 - Python 3.12+
 
